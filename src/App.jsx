@@ -1,0 +1,97 @@
+import { useState } from 'react'
+import { ArrowRight, Bot, Check, ChevronDown, Code2, HardHat, Landmark, Menu, ShieldCheck, Sparkles, X, Zap } from 'lucide-react'
+
+const industries = [
+  { name: 'Trades & field teams', icon: HardHat, blurb: 'Quotes, scheduling, job tracking, and customer follow-up—without the paperwork pile.' },
+  { name: 'Public service', icon: Landmark, blurb: 'Clear public portals, simple internal tools, and accessible digital services.' },
+  { name: 'Professional services', icon: ShieldCheck, blurb: 'Client intake, secure workflows, reporting, and the systems that keep work moving.' },
+  { name: 'Local business', icon: Sparkles, blurb: 'Web presence, bookings, customer communications, and lightweight operations software.' },
+]
+
+const services = [
+  ['Websites that work', 'Fast, responsive sites built to turn visitors into conversations—not just sit there looking nice.', Code2, '01'],
+  ['Workflow automation', 'Connect the repetitive steps between forms, inboxes, calendars, and spreadsheets.', Zap, '02'],
+  ['Custom mini-tools', 'Estimators, client portals, dashboards, schedulers, and internal tools sized for your business.', Bot, '03'],
+]
+
+function App() {
+  const [menu, setMenu] = useState(false)
+  const [industry, setIndustry] = useState(0)
+  const [formOpen, setFormOpen] = useState(false)
+
+  const scrollTo = (id) => { document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }); setMenu(false) }
+
+  return <div className="min-h-screen bg-[#f5f2e9] text-[#132a24]">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-[#183c32]/10 bg-[#f5f2e9]/90 backdrop-blur-xl">
+      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 lg:px-8">
+        <button onClick={() => scrollTo('top')} className="flex items-center gap-3" aria-label="Back to top">
+          <span className="grid h-10 w-10 place-items-center rounded-full bg-[#ff5b35] text-sm font-black text-white">D.</span>
+          <span className="text-lg font-extrabold tracking-[-.03em]">Dylan's Dream</span>
+        </button>
+        <nav className="hidden items-center gap-8 text-sm font-bold md:flex">
+          <button onClick={() => scrollTo('services')}>Solutions</button>
+          <button onClick={() => scrollTo('industries')}>Who we help</button>
+          <button onClick={() => scrollTo('work')}>Our work</button>
+        </nav>
+        <button onClick={() => setFormOpen(true)} className="hidden rounded-full bg-[#153d33] px-5 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5 md:block">Ask for an estimate</button>
+        <button className="md:hidden" onClick={() => setMenu(!menu)} aria-label="Toggle navigation">{menu ? <X /> : <Menu />}</button>
+      </div>
+      {menu && <div className="border-t px-5 py-5 md:hidden"><div className="flex flex-col items-start gap-5 font-bold"><button onClick={() => scrollTo('services')}>Solutions</button><button onClick={() => scrollTo('industries')}>Who we help</button><button onClick={() => scrollTo('work')}>Our work</button><button onClick={() => setFormOpen(true)} className="text-[#e84e2e]">Ask for an estimate →</button></div></div>}
+    </header>
+
+    <main id="top">
+      <section className="relative overflow-hidden pt-32">
+        <div className="orb orb-one"/><div className="orb orb-two"/>
+        <div className="relative mx-auto grid min-h-[720px] max-w-7xl items-center gap-10 px-5 pb-20 lg:grid-cols-[1.08fr_.92fr] lg:px-8">
+          <div>
+            <p className="eyebrow"><span /> Practical software. Made personal.</p>
+            <h1 className="mt-7 max-w-4xl text-[clamp(4rem,8vw,7.4rem)] font-black leading-[.84] tracking-[-.075em]">Big ideas.<br/><span className="text-[#ff5b35]">Useful</span> software.</h1>
+            <p className="mt-8 max-w-xl text-lg leading-8 text-[#49625b]">We build the websites, automations, portals, and lightweight tools that help growing organizations do better work—with less busywork.</p>
+            <div className="mt-10 flex flex-wrap gap-3">
+              <button onClick={() => setFormOpen(true)} className="primary-btn">Start a project <ArrowRight size={18}/></button>
+              <button onClick={() => scrollTo('work')} className="secondary-btn">See our work</button>
+            </div>
+          </div>
+          <div className="relative mx-auto w-full max-w-[520px]">
+            <div className="hero-card">
+              <div className="mb-9 flex items-center justify-between"><span className="rounded-full bg-[#dff2a4] px-3 py-1 text-xs font-black uppercase tracking-widest">Project pulse</span><span className="text-xs font-bold text-white/55">LIVE</span></div>
+              <p className="text-sm text-white/60">Time saved this month</p><p className="mt-1 text-6xl font-black tracking-[-.06em] text-white">47.5<span className="text-2xl text-[#f8c65d]"> hrs</span></p>
+              <div className="mt-10 grid grid-cols-7 items-end gap-2">{[35,51,42,70,58,80,96].map((h,i)=><div key={i} className="bar" style={{height:h}} />)}</div>
+              <div className="mt-5 flex justify-between text-[10px] font-bold uppercase tracking-widest text-white/40"><span>Mon</span><span>Today</span></div>
+            </div>
+            <div className="float-card"><div className="grid h-9 w-9 place-items-center rounded-full bg-[#ff5b35] text-white"><Check size={18}/></div><div><p className="text-xs text-[#6b7773]">Automation complete</p><p className="font-extrabold">12 leads followed up</p></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="services" className="bg-[#153d33] py-24 text-white">
+        <div className="mx-auto max-w-7xl px-5 lg:px-8">
+          <div className="grid gap-8 lg:grid-cols-2"><p className="eyebrow light"><span/> What we build</p><h2 className="text-4xl font-black leading-tight tracking-[-.05em] md:text-6xl">Software should solve the annoying stuff.</h2></div>
+          <div className="mt-16 grid border-t border-white/15 md:grid-cols-3">{services.map(([title,copy,Icon,num],i)=><article key={title} className={`group p-7 md:p-9 ${i<2?'md:border-r md:border-white/15':''}`}><div className="mb-16 flex items-start justify-between"><Icon className="text-[#f8c65d]" size={30}/><span className="text-sm font-bold text-white/35">{num}</span></div><h3 className="text-2xl font-black tracking-tight">{title}</h3><p className="mt-4 leading-7 text-white/60">{copy}</p><ArrowRight className="mt-8 transition group-hover:translate-x-2"/></article>)}</div>
+        </div>
+      </section>
+
+      <section id="industries" className="py-24">
+        <div className="mx-auto max-w-7xl px-5 lg:px-8">
+          <p className="eyebrow"><span/> Built around your day</p><h2 className="mt-5 max-w-3xl text-5xl font-black tracking-[-.055em] md:text-7xl">What field are you in?</h2>
+          <div className="mt-14 grid overflow-hidden rounded-[2rem] border border-[#183c32]/15 bg-white lg:grid-cols-[.85fr_1.15fr]">
+            <div>{industries.map((item,i)=><button key={item.name} onClick={()=>setIndustry(i)} className={`industry-tab ${industry===i?'active':''}`}><item.icon size={21}/><span>{item.name}</span><ArrowRight className="ml-auto" size={18}/></button>)}</div>
+            <div className="relative min-h-[390px] overflow-hidden bg-[#f8c65d] p-9 md:p-14"><div className="grid h-16 w-16 place-items-center rounded-2xl bg-[#153d33] text-white">{(() => {const Icon=industries[industry].icon; return <Icon size={30}/>})()}</div><h3 className="mt-12 max-w-lg text-4xl font-black tracking-[-.04em] md:text-5xl">Tools that fit {industries[industry].name.toLowerCase()}.</h3><p className="mt-5 max-w-xl text-lg leading-8 text-[#314d45]">{industries[industry].blurb}</p><button onClick={()=>setFormOpen(true)} className="mt-8 flex items-center gap-2 font-black">Talk through your idea <ArrowRight size={18}/></button><div className="absolute -bottom-16 -right-16 h-60 w-60 rounded-full border-[34px] border-[#ff5b35]/80"/></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="work" className="py-24">
+        <div className="mx-auto max-w-7xl px-5 lg:px-8"><div className="flex flex-col justify-between gap-6 md:flex-row md:items-end"><div><p className="eyebrow"><span/> Highlights</p><h2 className="mt-5 text-5xl font-black tracking-[-.055em] md:text-7xl">Small tools.<br/>Real impact.</h2></div><p className="max-w-md text-lg leading-8 text-[#526961]">A few examples of the kind of work we can shape for your team.</p></div>
+          <div className="mt-14 grid gap-5 md:grid-cols-2"><article className="case-card case-dark md:row-span-2"><span>Field operations</span><div><h3>Quote-to-calendar in one clean flow.</h3><p>A mobile-friendly estimator that turns approved quotes into scheduled jobs automatically.</p></div></article><article className="case-card bg-[#ff5b35] text-white"><span>Public service</span><div><h3>Requests routed to the right desk.</h3><p>A straightforward resident portal with status updates built in.</p></div></article><article className="case-card bg-[#dff2a4]"><span>Professional services</span><div><h3>Client onboarding minus the email chase.</h3><p>Forms, files, reminders, and next steps in one view.</p></div></article></div>
+        </div>
+      </section>
+
+      <section className="px-5 pb-8 lg:px-8"><div className="mx-auto max-w-7xl overflow-hidden rounded-[2.5rem] bg-[#f8c65d] px-7 py-16 text-center md:px-16 md:py-24"><p className="mx-auto max-w-4xl text-5xl font-black tracking-[-.06em] md:text-7xl">Have a messy process?<br/>That's a great place to start.</p><p className="mx-auto mt-6 max-w-xl text-lg text-[#314d45]">Tell us what's slowing you down. We'll turn it into a clear plan and a practical estimate.</p><button onClick={()=>setFormOpen(true)} className="primary-btn mx-auto mt-9">Ask for an estimate <ArrowRight size={18}/></button></div></section>
+    </main>
+    <footer className="mx-auto flex max-w-7xl flex-col gap-5 px-5 py-10 text-sm text-[#60736d] md:flex-row md:items-center md:justify-between lg:px-8"><span className="font-black text-[#153d33]">Dylan's Dream</span><span>Websites · automations · portals · custom tools</span><span>© 2026</span></footer>
+
+    {formOpen && <div className="fixed inset-0 z-[70] grid place-items-center bg-[#0a1e19]/70 p-4 backdrop-blur-sm" onMouseDown={()=>setFormOpen(false)}><div className="w-full max-w-xl rounded-[2rem] bg-[#f5f2e9] p-7 md:p-10" onMouseDown={e=>e.stopPropagation()}><div className="flex items-start justify-between"><div><p className="eyebrow"><span/> Free project estimate</p><h2 className="mt-3 text-4xl font-black tracking-[-.04em]">What can we solve?</h2></div><button onClick={()=>setFormOpen(false)} className="rounded-full border border-[#153d33]/20 p-2"><X/></button></div><form className="mt-8 grid gap-4" onSubmit={e=>{e.preventDefault();setFormOpen(false);alert("Thanks! This demo form is ready to connect to your email or CRM.")}}><input required placeholder="Your name"/><input required type="email" placeholder="Email address"/><div className="relative"><select defaultValue=""><option value="" disabled>Your field</option>{industries.map(i=><option key={i.name}>{i.name}</option>)}</select><ChevronDown className="pointer-events-none absolute right-4 top-4" size={18}/></div><textarea required rows="4" placeholder="What would you like to make easier?"/><button className="primary-btn justify-center">Send my request <ArrowRight size={18}/></button></form></div></div>}
+  </div>
+}
+export default App
