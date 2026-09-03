@@ -1,11 +1,19 @@
 import { useState } from 'react'
-import { ArrowRight, Bot, Check, ChevronDown, Code2, HardHat, Landmark, Menu, ShieldCheck, Sparkles, X, Zap } from 'lucide-react'
+import { ArrowRight, Bot, Check, ChevronDown, Church, CircleEllipsis, Code2, HardHat, Landmark, Menu, Quote, ShieldCheck, Sparkles, X, Zap } from 'lucide-react'
 
 const industries = [
   { name: 'Trades & field teams', icon: HardHat, blurb: 'Quotes, scheduling, job tracking, and customer follow-up—without the paperwork pile.' },
   { name: 'Public service', icon: Landmark, blurb: 'Clear public portals, simple internal tools, and accessible digital services.' },
   { name: 'Professional services', icon: ShieldCheck, blurb: 'Client intake, secure workflows, reporting, and the systems that keep work moving.' },
   { name: 'Local business', icon: Sparkles, blurb: 'Web presence, bookings, customer communications, and lightweight operations software.' },
+  { name: 'Churches', icon: Church, blurb: 'Member communication, event registration, volunteer coordination, giving tools, and welcoming digital experiences.' },
+  { name: 'Other', icon: CircleEllipsis, blurb: 'Have something different in mind? We start with the problem, learn how you work, and build the right-sized solution.' },
+]
+
+const testimonials = [
+  { quote: 'Add a short client story here about the time, stress, or manual work your solution removed.', name: 'Client name', role: 'Company or organization' },
+  { quote: 'Use this space for a specific result—faster estimates, fewer missed requests, or a smoother customer experience.', name: 'Client name', role: 'Role · Organization' },
+  { quote: 'A strong testimonial sounds human, names the problem, and explains what became easier after working together.', name: 'Client name', role: 'Industry or team' },
 ]
 
 const services = [
@@ -32,11 +40,12 @@ function App() {
           <button onClick={() => scrollTo('services')}>Solutions</button>
           <button onClick={() => scrollTo('industries')}>Who we help</button>
           <button onClick={() => scrollTo('work')}>Our work</button>
+          <button onClick={() => scrollTo('testimonials')}>Client stories</button>
         </nav>
         <button onClick={() => setFormOpen(true)} className="hidden rounded-full bg-[#153d33] px-5 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5 md:block">Ask for an estimate</button>
         <button className="md:hidden" onClick={() => setMenu(!menu)} aria-label="Toggle navigation">{menu ? <X /> : <Menu />}</button>
       </div>
-      {menu && <div className="border-t px-5 py-5 md:hidden"><div className="flex flex-col items-start gap-5 font-bold"><button onClick={() => scrollTo('services')}>Solutions</button><button onClick={() => scrollTo('industries')}>Who we help</button><button onClick={() => scrollTo('work')}>Our work</button><button onClick={() => setFormOpen(true)} className="text-[#e84e2e]">Ask for an estimate →</button></div></div>}
+      {menu && <div className="border-t px-5 py-5 md:hidden"><div className="flex flex-col items-start gap-5 font-bold"><button onClick={() => scrollTo('services')}>Solutions</button><button onClick={() => scrollTo('industries')}>Who we help</button><button onClick={() => scrollTo('work')}>Our work</button><button onClick={() => scrollTo('testimonials')}>Client stories</button><button onClick={() => setFormOpen(true)} className="text-[#e84e2e]">Ask for an estimate →</button></div></div>}
     </header>
 
     <main id="top">
@@ -84,6 +93,23 @@ function App() {
       <section id="work" className="py-24">
         <div className="mx-auto max-w-7xl px-5 lg:px-8"><div className="flex flex-col justify-between gap-6 md:flex-row md:items-end"><div><p className="eyebrow"><span/> Highlights</p><h2 className="mt-5 text-5xl font-black tracking-[-.055em] md:text-7xl">Small tools.<br/>Real impact.</h2></div><p className="max-w-md text-lg leading-8 text-[#526961]">A few examples of the kind of work we can shape for your team.</p></div>
           <div className="mt-14 grid gap-5 md:grid-cols-2"><article className="case-card case-dark md:row-span-2"><span>Field operations</span><div><h3>Quote-to-calendar in one clean flow.</h3><p>A mobile-friendly estimator that turns approved quotes into scheduled jobs automatically.</p></div></article><article className="case-card bg-[#ff5b35] text-white"><span>Public service</span><div><h3>Requests routed to the right desk.</h3><p>A straightforward resident portal with status updates built in.</p></div></article><article className="case-card bg-[#dff2a4]"><span>Professional services</span><div><h3>Client onboarding minus the email chase.</h3><p>Forms, files, reminders, and next steps in one view.</p></div></article></div>
+        </div>
+      </section>
+
+      <section id="testimonials" className="bg-[#153d33] py-24 text-white">
+        <div className="mx-auto max-w-7xl px-5 lg:px-8">
+          <div className="max-w-5xl">
+            <p className="eyebrow light"><span/> Client stories</p>
+            <h2 className="mt-5 text-4xl font-black leading-[1.02] tracking-[-.055em] md:text-7xl">Don't take our word for it.<br/><span className="text-[#f8c65d]">Listen to what our clients have to say!</span></h2>
+          </div>
+          <div className="mt-14 grid gap-5 md:grid-cols-3">
+            {testimonials.map((item, i) => <article key={i} className="testimonial-card">
+              <Quote size={34} className="text-[#ff5b35]" fill="currentColor" />
+              <p className="mt-8 text-lg font-semibold leading-8">“{item.quote}”</p>
+              <div className="mt-10 border-t border-white/15 pt-6"><p className="font-black">{item.name}</p><p className="mt-1 text-sm text-white/50">{item.role}</p></div>
+            </article>)}
+          </div>
+          <p className="mt-6 text-sm text-white/45">Sample copy—swap these cards with real client quotes whenever you're ready.</p>
         </div>
       </section>
 
