@@ -94,7 +94,22 @@ function App() {
 
       <section id="work" className="py-24">
         <div className="mx-auto max-w-7xl px-5 lg:px-8"><div className="flex flex-col justify-between gap-6 md:flex-row md:items-end"><div><p className="eyebrow"><span/> Highlights</p><h2 className="mt-5 text-5xl font-black tracking-[-.055em] md:text-7xl">Small tools.<br/>Real impact.</h2></div><p className="max-w-md text-lg leading-8 text-[#526961]">A few examples of the kind of work we can shape for your team.</p></div>
-          <div className="mt-14 grid gap-5 md:grid-cols-2"><article className="case-card case-dark md:row-span-2"><span>Field operations</span><div><h3>Quote-to-calendar in one clean flow.</h3><p>A mobile-friendly estimator that turns approved quotes into scheduled jobs automatically.</p></div></article><article className="case-card bg-[#ff5b35] text-white"><span>Public service</span><div><h3>Requests routed to the right desk.</h3><p>A straightforward resident portal with status updates built in.</p></div></article><article className="case-card bg-[#dff2a4]"><span>Professional services</span><div><h3>Client onboarding minus the email chase.</h3><p>Forms, files, reminders, and next steps in one view.</p></div></article></div>
+          <div className="mt-14 grid gap-5 md:grid-cols-2">
+            <a className="case-card case-featured md:row-span-2" href="https://mvworkitoutfitness.com/" target="_blank" rel="noreferrer" aria-label="View the Work It Out Fitness website">
+              <div className="case-featured-top">
+                <span>Featured client · Website design & development</span>
+                <img src="/work/work-it-out-logo.jpg" alt="Work It Out Fitness logo" />
+              </div>
+              <div className="relative z-10">
+                <p className="mb-3 text-sm font-bold uppercase tracking-[.14em] text-[#f8c65d]">Missouri Valley, Iowa</p>
+                <h3>Work It Out Fitness</h3>
+                <p>A clear, mobile-friendly home for memberships, equipment information, 24/7 access, merchandise, and gym inquiries.</p>
+                <span className="case-link">View live website <ArrowRight size={18}/></span>
+              </div>
+            </a>
+            <article className="case-card bg-[#ff5b35] text-white"><span>Public service</span><div><h3>Requests routed to the right desk.</h3><p>A straightforward resident portal with status updates built in.</p></div></article>
+            <article className="case-card bg-[#dff2a4]"><span>Professional services</span><div><h3>Client onboarding minus the email chase.</h3><p>Forms, files, reminders, and next steps in one view.</p></div></article>
+          </div>
         </div>
       </section>
 

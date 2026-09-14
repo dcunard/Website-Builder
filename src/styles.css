@@ -186,6 +186,58 @@ a {
   color: #ffffff;
 }
 
+.case-featured {
+  position: relative;
+  min-height: 585px;
+  isolation: isolate;
+  background-image:
+    linear-gradient(180deg, rgba(11, 43, 35, 0.18), rgba(11, 43, 35, 0.96)),
+    url('/work/work-it-out-fitness.jpg');
+  background-position: center;
+  background-size: cover;
+  color: #ffffff;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.case-featured:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 24px 60px #173b3040;
+}
+
+.case-featured-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.case-featured-top img {
+  width: 76px;
+  height: 76px;
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.case-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+  opacity: 1;
+}
+
+.case-featured:hover .case-link svg {
+  transform: translateX(4px);
+}
+
+.case-link svg {
+  transition: transform 0.2s ease;
+}
+
 /* Testimonial cards */
 .testimonial-card {
   display: flex;
