@@ -13,7 +13,6 @@ const industries = [
 const testimonials = [
   { quote: 'The website that Dylan made gives the gym a new presence with the community and visitors as technology pulls everyone online to find what they need. Communication is made easier through messaging, and most questions are answered within the website pictures and content. This was a game changer for a small business owner.', name: 'Ruth', role: 'Work It Out Fitness' },
   { quote: 'The Simple Software team is incredibly quick and responsive whenever we need a bug fixed or a website update. That fast turnaround has been huge for our business—it helps us keep clients informed and our website current.', name: 'Anonymous owner', role: 'Small business client' },
-  { quote: 'A strong testimonial sounds human, names the problem, and explains what became easier after working together.', name: 'Client name', role: 'Industry or team' },
 ]
 
 const services = [
@@ -119,14 +118,13 @@ function App() {
             <p className="eyebrow light"><span/> Client stories</p>
             <h2 className="mt-5 text-4xl font-black leading-[1.02] tracking-[-.055em] md:text-7xl">Don't take our word for it.<br/><span className="text-[#f8c65d]">Listen to what our clients have to say!</span></h2>
           </div>
-          <div className="mt-14 grid gap-5 md:grid-cols-3">
+          <div className="mt-14 grid max-w-5xl gap-5 md:grid-cols-2">
             {testimonials.map((item, i) => <article key={i} className="testimonial-card">
               <Quote size={34} className="text-[#ff5b35]" fill="currentColor" />
               <p className="mt-8 text-lg font-semibold leading-8">“{item.quote}”</p>
               <div className="mt-10 border-t border-white/15 pt-6"><p className="font-black">{item.name}</p><p className="mt-1 text-sm text-white/50">{item.role}</p></div>
             </article>)}
           </div>
-          <p className="mt-6 text-sm text-white/45">Sample copy—swap these cards with real client quotes whenever you're ready.</p>
         </div>
       </section>
 
