@@ -12,7 +12,7 @@ const industries = [
 
 const testimonials = [
   { quote: 'The website that Dylan made gives the gym a new presence with the community and visitors as technology pulls everyone online to find what they need. Communication is made easier through messaging, and most questions are answered within the website pictures and content. This was a game changer for a small business owner.', name: 'Ruth', role: 'Work It Out Fitness' },
-  { quote: 'Use this space for a specific result—faster estimates, fewer missed requests, or a smoother customer experience.', name: 'Client name', role: 'Role · Organization' },
+  { quote: 'The Simple Software team is incredibly quick and responsive whenever we need a bug fixed or a website update. That fast turnaround has been huge for our business—it helps us keep clients informed and our website current.', name: 'Anonymous owner', role: 'Small business client' },
   { quote: 'A strong testimonial sounds human, names the problem, and explains what became easier after working together.', name: 'Client name', role: 'Industry or team' },
 ]
 
