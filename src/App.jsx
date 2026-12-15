@@ -25,6 +25,34 @@ function App() {
   const [menu, setMenu] = useState(false)
   const [industry, setIndustry] = useState(0)
   const [formOpen, setFormOpen] = useState(false)
+  const [estimateStatus, setEstimateStatus] = useState('idle')
+
+  async function sendEstimate(event) {
+    event.preventDefault()
+    if (estimateStatus === 'sending') return
+
+    const form = event.currentTarget
+    const data = new FormData(form)
+    data.set('name', data.get('from_name'))
+    data.set('time', new Date().toISOString())
+    data.set('service_id', 'service_a9m975v')
+    data.set('template_id', 'template_jyfeuth')
+    data.set('user_id', 'wbyYuDR-9rrCbaV5J')
+
+    setEstimateStatus('sending')
+    try {
+      const response = await fetch('https://api.emailjs.com/api/v1.0/email/send-form', {
+        method: 'POST',
+        body: data,
+      })
+      if (!response.ok) throw new Error('EmailJS rejected the request')
+
+      form.reset()
+      setEstimateStatus('sent')
+    } catch {
+      setEstimateStatus('error')
+    }
+  }
 
   const scrollTo = (id) => { document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }); setMenu(false) }
 
@@ -132,7 +160,23 @@ function App() {
     </main>
     <footer className="mx-auto flex max-w-7xl flex-col gap-5 px-5 py-10 text-sm text-[#60736d] md:flex-row md:items-center md:justify-between lg:px-8"><span className="font-black text-[#153d33]">Simple Software</span><span>Websites · apps · additional software services</span><span>© 2026</span></footer>
 
-    {formOpen && <div className="fixed inset-0 z-[70] grid place-items-center bg-[#0a1e19]/70 p-4 backdrop-blur-sm" onMouseDown={()=>setFormOpen(false)}><div className="w-full max-w-xl rounded-[2rem] bg-[#f5f2e9] p-7 md:p-10" onMouseDown={e=>e.stopPropagation()}><div className="flex items-start justify-between"><div><p className="eyebrow"><span/> Free project estimate</p><h2 className="mt-3 text-4xl font-black tracking-[-.04em]">What can we solve?</h2></div><button onClick={()=>setFormOpen(false)} className="rounded-full border border-[#153d33]/20 p-2"><X/></button></div><form className="mt-8 grid gap-4" onSubmit={e=>{e.preventDefault();setFormOpen(false);alert("Thanks! This demo form is ready to connect to your email or CRM.")}}><input required placeholder="Your name"/><input required type="email" placeholder="Email address"/><div className="relative"><select defaultValue=""><option value="" disabled>Your field</option>{industries.map(i=><option key={i.name}>{i.name}</option>)}</select><ChevronDown className="pointer-events-none absolute right-4 top-4" size={18}/></div><textarea required rows="4" placeholder="What would you like to make easier?"/><button className="primary-btn justify-center">Send my request <ArrowRight size={18}/></button></form></div></div>}
+    {formOpen && <div className="fixed inset-0 z-[70] grid place-items-center bg-[#0a1e19]/70 p-4 backdrop-blur-sm" onMouseDown={()=>setFormOpen(false)}><div className="w-full max-w-xl rounded-[2rem] bg-[#f5f2e9] p-7 md:p-10" onMouseDown={e=>e.stopPropagation()}><div className="flex items-start justify-between"><div><p className="eyebrow"><span/> Free project estimate</p><h2 className="mt-3 text-4xl font-black tracking-[-.04em]">What can we solve?</h2></div><button onClick={()=>setFormOpen(false)} className="rounded-full border border-[#153d33]/20 p-2"><X/></button></div><form className="mt-8 grid gap-4" onSubmit={sendEstimate}>
+          <input name="from_name" autoComplete="name" required maxLength={120} placeholder="Your name" aria-label="Your name" />
+          <input name="from_email" autoComplete="email" required type="email" maxLength={254} placeholder="Email address" aria-label="Email address" />
+          <div className="relative">
+            <select name="from_your_field" defaultValue="" aria-label="Your field">
+              <option value="" disabled>Your field</option>
+              {industries.map(({ name }) => <option key={name}>{name}</option>)}
+            </select>
+            <ChevronDown className="pointer-events-none absolute right-4 top-4" size={18} />
+          </div>
+          <textarea name="message" required rows="4" maxLength={3000} placeholder="What would you like to make easier?" aria-label="Project details" />
+          <button className="primary-btn justify-center disabled:opacity-60" disabled={estimateStatus === 'sending'}>
+            {estimateStatus === 'sending' ? 'Sending…' : 'Send my request'} <ArrowRight size={18} />
+          </button>
+          {estimateStatus === 'sent' && <p role="status">Thanks! Your estimate request was sent.</p>}
+          {estimateStatus === 'error' && <p role="alert">We couldn’t send your request. Please try again or email dylan@buildwithsimple.com.</p>}
+        </form></div></div>}
   </div>
 }
 export default App
