@@ -1,12 +1,37 @@
-import { useState } from 'react'
-import { ArrowRight, Bot, Check, ChevronDown, Church, CircleEllipsis, Code2, HardHat, Landmark, Menu, Quote, ShieldCheck, Sparkles, X, Zap } from 'lucide-react'
+import { useRef, useState } from 'react'
+import { ArrowRight, Bot, Check, ChevronDown, Church, CircleEllipsis, Code2, HardHat, Menu, Quote, ShieldCheck, Sparkles, Utensils, X, Zap } from 'lucide-react'
 
 const industries = [
-  { name: 'Trades & field teams', icon: HardHat, blurb: 'Quotes, scheduling, job tracking, and customer follow-up—without the paperwork pile.' },
-  { name: 'Public service', icon: Landmark, blurb: 'Clear public portals, simple internal tools, and accessible digital services.' },
-  { name: 'Professional services', icon: ShieldCheck, blurb: 'Client intake, secure workflows, reporting, and the systems that keep work moving.' },
-  { name: 'Local business', icon: Sparkles, blurb: 'Web presence, bookings, customer communications, and lightweight operations software.' },
-  { name: 'Churches', icon: Church, blurb: 'Member communication, event registration, volunteer coordination, giving tools, and welcoming digital experiences.' },
+  {
+    name: 'Trades & field teams',
+    icon: HardHat,
+    heading: 'Help local customers find you and request a quote.',
+    blurb: 'Show what jobs you take on, where you work, and photos of past projects. Make it easy for customers to call or ask for an estimate.',
+  },
+  {
+    name: 'Restaurants',
+    icon: Utensils,
+    heading: 'Help more people discover your restaurant.',
+    blurb: 'Build your presence around town and reach new diners online. A simple, mobile-friendly website makes it easy for locals and visitors to get a feel for your restaurant, find your hours, and plan a visit.',
+  },
+  {
+    name: 'Professional services',
+    icon: ShieldCheck,
+    heading: 'Give potential clients a clear first step.',
+    blurb: 'Explain who you help and what you offer, then make it easy for people to get in touch or ask for a consultation.',
+  },
+  {
+    name: 'Local business',
+    icon: Sparkles,
+    heading: 'Make it easy for nearby customers to find you.',
+    blurb: 'Put your products or services, hours, location, and contact details in one place so customers can find what they need and plan a visit.',
+  },
+  {
+    name: 'Churches',
+    icon: Church,
+    heading: 'Help first-time visitors feel welcome before they arrive.',
+    blurb: 'Make service times, directions, and what to expect on a first visit easy to find.',
+  },
   { name: 'Other', icon: CircleEllipsis, blurb: 'Have something different in mind? We start with the problem, learn how you work, and build the right-sized solution.' },
 ]
 
@@ -24,6 +49,18 @@ const services = [
 function App() {
   const [menu, setMenu] = useState(false)
   const [industry, setIndustry] = useState(0)
+  const industryPanel = useRef(null)
+
+  function selectIndustry(index) {
+    setIndustry(index)
+    if (!window.matchMedia('(width < 64rem)').matches) return
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    industryPanel.current?.scrollIntoView({
+      block: 'start',
+      behavior: reducedMotion ? 'instant' : 'smooth',
+    })
+  }
   const [formOpen, setFormOpen] = useState(false)
   const [estimateStatus, setEstimateStatus] = useState('idle')
 
@@ -113,14 +150,14 @@ function App() {
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <p className="eyebrow"><span/> Built around your day</p><h2 className="mt-5 max-w-3xl text-5xl font-black tracking-[-.055em] md:text-7xl">What field are you in?</h2>
           <div className="mt-14 grid overflow-hidden rounded-[2rem] border border-[#183c32]/15 bg-white lg:grid-cols-[.85fr_1.15fr]">
-            <div>{industries.map((item,i)=><button key={item.name} onClick={()=>setIndustry(i)} className={`industry-tab ${industry===i?'active':''}`}><item.icon size={21}/><span>{item.name}</span><ArrowRight className="ml-auto" size={18}/></button>)}</div>
-            <div className="relative min-h-[390px] overflow-hidden bg-[#f8c65d] p-9 md:p-14"><div className="grid h-16 w-16 place-items-center rounded-2xl bg-[#153d33] text-white">{(() => {const Icon=industries[industry].icon; return <Icon size={30}/>})()}</div><h3 className="mt-12 max-w-lg text-4xl font-black tracking-[-.04em] md:text-5xl">Tools that fit {industries[industry].name.toLowerCase()}.</h3><p className="mt-5 max-w-xl text-lg leading-8 text-[#314d45]">{industries[industry].blurb}</p><button onClick={()=>setFormOpen(true)} className="mt-8 flex items-center gap-2 font-black">Talk through your idea <ArrowRight size={18}/></button><div className="absolute -bottom-16 -right-16 h-60 w-60 rounded-full border-[34px] border-[#ff5b35]/80"/></div>
+            <div>{industries.map((item,i)=><button key={item.name} onClick={() => selectIndustry(i)} aria-pressed={industry === i} aria-controls="industry-panel" className={`industry-tab ${industry===i?'active':''}`}><item.icon size={21}/><span>{item.name}</span><ArrowRight className="ml-auto" size={18}/></button>)}</div>
+            <div id="industry-panel" ref={industryPanel} className="relative scroll-mt-24 min-h-[390px] overflow-hidden bg-[#f8c65d] p-9 md:p-14"><div className="grid h-16 w-16 place-items-center rounded-2xl bg-[#153d33] text-white">{(() => {const Icon=industries[industry].icon; return <Icon size={30}/>})()}</div><h3 className="mt-12 max-w-lg text-4xl font-black tracking-[-.04em] md:text-5xl">{industries[industry].heading ?? `Tools that fit ${industries[industry].name.toLowerCase()}.`}</h3><p className="mt-5 max-w-xl text-lg leading-8 text-[#314d45]">{industries[industry].blurb}</p><button onClick={()=>setFormOpen(true)} className="mt-8 flex items-center gap-2 font-black">Talk through your idea <ArrowRight size={18}/></button><div className="absolute -bottom-16 -right-16 h-60 w-60 rounded-full border-[34px] border-[#ff5b35]/80"/></div>
           </div>
         </div>
       </section>
 
       <section id="work" className="py-24">
-        <div className="mx-auto max-w-7xl px-5 lg:px-8"><div className="flex flex-col justify-between gap-6 md:flex-row md:items-end"><div><p className="eyebrow"><span/> Highlights</p><h2 className="mt-5 text-5xl font-black tracking-[-.055em] md:text-7xl">Small tools.<br/>Real impact.</h2></div><p className="max-w-md text-lg leading-8 text-[#526961]">A few examples of the kind of work we can shape for your team.</p></div>
+        <div className="mx-auto max-w-7xl px-5 lg:px-8"><div className="flex flex-col justify-between gap-6 md:flex-row md:items-end"><div><p className="eyebrow"><span/> Highlights</p><h2 className="mt-5 text-5xl font-black tracking-[-.055em] md:text-7xl">Small tools.<br/>Real impact.</h2></div><p className="max-w-md text-lg leading-8 text-[#526961]">See what we built for Work It Out Fitness and what we can build for your business.</p></div>
           <div className="mt-14 grid gap-5 md:grid-cols-2">
             <a className="case-card case-featured md:row-span-2" href="https://mvworkitoutfitness.com/" target="_blank" rel="noreferrer" aria-label="View the Work It Out Fitness website">
               <div className="case-featured-top">
@@ -134,8 +171,20 @@ function App() {
                 <span className="case-link">View live website <ArrowRight size={18}/></span>
               </div>
             </a>
-            <article className="case-card bg-[#ff5b35] text-white"><span>Public service</span><div><h3>Requests routed to the right desk.</h3><p>A straightforward resident portal with status updates built in.</p></div></article>
-            <article className="case-card bg-[#dff2a4]"><span>Professional services</span><div><h3>Client onboarding minus the email chase.</h3><p>Forms, files, reminders, and next steps in one view.</p></div></article>
+            <article className="case-card bg-[#ff5b35] text-white">
+              <span>Restaurants</span>
+              <div>
+                <h3>Help more diners find you.</h3>
+                <p>Put your menu, hours, and location on a simple website that’s easy to browse on a phone.</p>
+              </div>
+            </article>
+            <article className="case-card bg-[#dff2a4]">
+              <span>Professional services</span>
+              <div>
+                <h3>Client onboarding minus the email chase.</h3>
+                <p>Forms, files, reminders, and next steps in one view.</p>
+              </div>
+            </article>
           </div>
         </div>
       </section>
